@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+  <h1 class="mb-4">Registro de Nuevo Cliente</h1>
+  <form action="/registrar_cliente" method="POST">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre Completo</label>
+      <input type="text" class="form-control" id="nombre" name="nombre" required>
+    </div>
+    <div class="mb-3">
+      <label for="correo" class="form-label">Correo Electrónico</label>
+      <input type="email" class="form-control" id="correo" name="correo" required>
+    </div>
+    <div class="mb-3">
+      <label for="direccion" class="form-label">Dirección de Entrega</label>
+      <input type="text" class="form-control" id="direccion" name="direccion" required>
+    </div>
+    <button type="submit" class="btn btn-success">Crear Cuenta</button>
+  </form>
+{% endblock %}

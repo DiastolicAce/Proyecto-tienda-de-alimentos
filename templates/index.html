@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<!-- =======================
+Sección Hero (la hamburguesa grande)
+======================== -->
+<section class="hero text-center d-flex align-items-center justify-content-center">
+    <div class="container">
+        <h1 class="display-2 text-white">El mejor sabor, directo a tu puerta</h1>
+        <p class="lead text-white-50 mb-4">Ingredientes frescos, recetas únicas y la mejor calidad.</p>
+        <a href="#menu" class="btn btn-brand btn-lg">Ver Menú</a>
+    </div>
+</section>
+
+<!-- =======================
+Sección Menú
+======================== -->
+<section id="menu" class="section" style="background-color: var(--brand-yellow);">
+    <div class="container">
+        <h2 class="section-title text-dark">Nuestro Menú</h2>
+        <div class="row">
+            {% for platillo in platillos %}
+            <div class="col-md-4 mb-4">
+                <div class="card menu-card h-100 p-3">
+                    <img src="{{ platillo.imagen_url }}" class="card-img-top rounded-circle w-75 mx-auto mb-3" alt="{{ platillo.nombre }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ platillo.nombre }}</h5>
+                        <p class="card-text small">{{ platillo.descripcion }}</p>
+                        <p class="card-price">${{ "%.2f"|format(platillo.precio) }}</p>
+                        <a href="{{ url_for('agregar_al_carrito', platillo_id=platillo.id_platillo) }}" class="btn btn-brand">Agregar</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Aquí podrías añadir más secciones como "Opiniones" o "Contacto" -->
+
+{% endblock %}

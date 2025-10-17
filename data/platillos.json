@@ -1,0 +1,23 @@
+[
+    {
+        "id_platillo": 1,
+        "nombre": "Pizza Margherita",
+        "descripcion": "Pizza clásica con tomate, mozzarella y albahaca.",
+        "precio": 120.50,
+        "categoria": "Pizzas"
+    },
+    {
+        "id_platillo": 2,
+        "nombre": "Hamburguesa Clásica",
+        "descripcion": "Carne de res, lechuga, tomate y queso cheddar.",
+        "precio": 95.00,
+        "categoria": "Hamburguesas"
+    },
+    {
+        "id_platillo": 3,
+        "nombre": "Ensalada César",
+        "descripcion": "Lechuga romana, crutones, queso parmesano y aderezo César.",
+        "precio": 80.00,
+        "categoria": "Ensaladas"
+    }
+]

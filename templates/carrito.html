@@ -1,0 +1,42 @@
+<!-- templates/carrito.html -->
+{% extends 'layout.html' %}
+
+{% block content %}
+  <h1 class="mb-4">Tu Pedido</h1>
+
+  {% if not items_carrito %}
+    <div class="alert alert-info">Tu carrito está vacío.</div>
+  {% else %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Platillo</th>
+          <th>Precio Unitario</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items_carrito %}
+          <tr>
+            <td>{{ item.nombre }}</td>
+            <td>${{ "%.2f"|format(item.precio) }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>${{ "%.2f"|format(item.subtotal) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="3" class="text-end">Total:</th>
+          <th>${{ "%.2f"|format(total) }}</th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="text-end">
+      <!-- Este botón será el siguiente paso -->
+      <a href="/realizar_pedido" class="btn btn-success btn-lg">Confirmar Pedido</a>
+    </div>
+  {% endif %}
+{% endblock %}
